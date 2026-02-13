@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Great Vibes', cursive;
+  overflow: hidden;
+}
+
+/* BACKGROUND ZOOM */
+#bg {
+  position: fixed;
+  inset: 0;
+  background: url("wallpaper.jpg") no-repeat center center/cover;
+  animation: zoomBg 40s ease-in-out infinite alternate;
+  z-index: -2;
+}
+
+@keyframes zoomBg {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+
+/* CANDLE GLOW */
+#glow {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,200,150,0.25), transparent 60%);
+  animation: flicker 3s infinite alternate;
+  z-index: -1;
+}
+
+@keyframes flicker {
+  from { opacity: 0.4; }
+  to { opacity: 0.7; }
+}
+
+/* FIRST SCREEN */
+#startScreen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,182,193,0.6);
+}
+
+h1 {
+  font-size: 60px;
+  color: red;
+}
+
+#openBtn {
+  margin-top: 30px;
+  padding: 18px 50px;
+  font-size: 26px;
+  border: none;
+  border-radius: 50px;
+  background: rgb(201, 115, 129);
+  cursor: pointer;
+  display: none;
+}
+
+/* ENVELOPE SCENE */
+#scene {
+  position: absolute;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,192,203,0.8);
+}
+
+.envelope {
+  width: 90vw;
+  height: 70vh;
+  position: relative;
+}
+
+.envelope-body {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border-radius: 20px;
+  position: absolute;
+  bottom: 0;
+}
+
+.flap {
+  width: 0;
+  height: 0;
+  border-left: 45vw solid transparent;
+  border-right: 45vw solid transparent;
+  border-bottom: 30vh solid #ffe4e1;
+  position: absolute;
+  top: -30vh;
+  transform-origin: bottom;
+  transition: transform 1.5s ease;
+}
+
+/* CARD */
+.card {
+  position: absolute;
+  inset: 40px;
+  background: #fffafc;
+  border-radius: 20px;
+  padding: 40px;
+  overflow-y: auto;
+  transform: translateY(100%);
+  transition: transform 2s ease;
+}
+
+/* TEXT */
+#message {
+  font-size: 30px;
+  color: black;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.cursor {
+  display: inline-block;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* OPEN ANIMATIONS */
+.open .flap { transform: rotateX(180deg); }
+.open .card { transform: translateY(0); }
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+<div id="glow"></div>
+
+<!-- FIRST SCREEN -->
+<div id="startScreen">
+  <h1>Happy Valentine’s Day Pratham❤️</h1>
+  <button id="openBtn">Open 💌</button>
+</div>
+
+<!-- ENVELOPE -->
+<div id="scene">
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="envelope-body"></div>
+    <div class="card">
+      <div id="message"></div><span class="cursor">|</span>
+    </div>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" preload="auto" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAPER TYPING SOUND -->
+<audio id="paperSound" src="https://assets.mixkit.co/sfx/preview/mixkit-typewriter-soft-1125.mp3"></audio>
+
+<script>
+const openBtn = document.getElementById("openBtn");
+const startScreen = document.getElementById("startScreen");
+const scene = document.getElementById("scene");
+const envelope = document.getElementById("envelope");
+const messageDiv = document.getElementById("message");
+const music = document.getElementById("music");
+const paperSound = document.getElementById("paperSound");
+
+const text = `Heyyyyyy!!! Happy Valentine’s Day, Cutu! It’sss me Your little GURL. 
+
+If we had met, I would have gave u a tight hug, and I'm sure your arms would be my comfort place. Getting wrapped inside u. 
+
+It’s been hardly 2 to 3 days, and we are so attached by now.  idk abt u, but yes i got attached to u. I hope this will surely work well till our last breaths, and even if we didn’t, we both know we are good hoomans and we are best frnds but let’s not think abt it we are best frnds and i hope we will level up someday. 
+
+For now, I know you are busy. I can see you indulge in your work so deeply it’s completely fine and understandable. 
+
+The most important thing that mattered to me is your efforts, the way you reassure me that you are available for me, and I feel so secure. 
+
+I don't know how gibberish this passage sounds, but im writing this with my whole heart, and you know what I would prefer to write this instead of saying it in front of u. While reading this, you can just imagine my voice. 
+
+The way I am expressing my feelings for you is very romantic i mean. i am loving the clinginess and our lovey-dovey talks and our DELUSIONS too.  
+
+I wish I could come out of your screen and give you your pappi i know u need it so badly. 
+
+This is such a cute phase i love getting angry and ragebaiting you for no reason. ik agar tu woh karta toh straight 2 din ka silent treatment dehti. 
+
+I want you to get scared. Matlab, naam sun kar hi darna chahiye. Phir tu kabhi mujhe hurt nahi karega malkin banke nachu mai toh tere seer par. 
+
+uk i have that thing ki mast gal par lal lal pappiya du aggressive kisses. Kitna cute lagega tu. And bite all over the hand the chicks and bohot kuch 
+
+heheh gilly chummy bohot sare chal bye abb jakar muje reply deh chat par mai wait kar rahi hu tera 
+byeeee take care janu💋`;
+
+let index = 0;
+
+function typeText() {
+  if (index < text.length) {
+    messageDiv.innerHTML += text.charAt(index);
+    paperSound.currentTime = 0;
+    paperSound.play();
+    index++;
+    setTimeout(typeText, 40);
+  }
+}
+
+/* LOAD */
+window.onload = () => {
+  music.volume = 0.6;
+  music.play().catch(() => {
+    document.body.addEventListener("click", () => music.play(), { once: true });
+  });
+
+  setTimeout(() => {
+    openBtn.style.display = "block";
+  }, 5000);
+};
+
+/* OPEN */
+openBtn.onclick = () => {
+  startScreen.style.display = "none";
+  scene.style.display = "flex";
+  messageDiv.innerHTML = "";
+  index = 0;
+
+  setTimeout(() => {
+    envelope.classList.add("open");
+    setTimeout(typeText, 2200);
+  }, 300);
+};
+</script>
+
+</body>
+</html>
+
